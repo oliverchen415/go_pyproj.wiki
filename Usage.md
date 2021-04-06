@@ -8,13 +8,22 @@ go_pyproj -name=<project_name> -type=<file_type>
 
 This will create a folder with the project name, a file of the appropriate type with the same project name, a README.md file, and a .gitignore. The tool will not create a folder if you already have a folder of the same name; it will exit out immediately.
 
-You can leave either one flag blank or both flags blank. By default, `<project_name>` is "dummyProj" and `<file_type>` is "py". Help information can be seen if you enter
+You can leave either one flag blank or both flags blank. Help information can be seen if you enter
 ```
 go_pyproj -help
 ```
 
+The output looks like this on Windows:
+```
+Usage of C:\Users\<user_name>\...\go_pyproj\go_pyproj.exe:
+  -name string
+        your project name (default "dummyProj")
+  -type string
+        file type (default "py")
+```
+You can guess what happens you leave both values blank. (Hint: look at the first example below.)
 
-The file structure looks like this:
+The resulting file structure looks like this:
 ```
 <project_name>
 ├── .gitignore
@@ -37,6 +46,11 @@ afterHours
 ├── .gitignore
 ├── afterHours.go
 └── README.md
+```
+
+Using `go_pyproj -name=afterHours **AFTER** the first time will result in this error message:
+```
+<date time here> Directory with the same name exists
 ```
 
 Be sure to look up what the language's file extension is before you use `go_pyproj`.
