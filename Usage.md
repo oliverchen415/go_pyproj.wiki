@@ -1,0 +1,42 @@
+# Flags
+From a terminal, `cd` into your workspace, e.g. `Documents`. Then enter
+```
+go_pyproj -name=<project_name> -type=<file_type>
+```
+
+**Do not add an extra period before the file type.** (For example, type `-type=py` and not `-type=.py`)
+
+This will create a folder with the project name, a file of the appropriate type with the same project name, a README.md file, and a .gitignore. The tool will not create a folder if you already have a folder of the same name; it will exit out immediately.
+
+You can leave either one flag blank or both flags blank. By default, `<project_name>` is "dummyProj" and `<file_type>` is "py". Help information can be seen if you enter
+```
+go_pyproj -help
+```
+
+
+The file structure looks like this:
+```
+<project_name>
+├── .gitignore
+├── <project_name>.<file_type>
+└── README.md
+```
+
+## Examples
+Using `go_pyproj` will result in a project `dummyProj` with this structure:
+```
+dummyProj
+├── .gitignore
+├── dummyProj.py
+└── README.md
+```
+
+Using `go_pyproj -name=afterHours -type=go` will result in a project `afterHours` with this structure:
+```
+afterHours
+├── .gitignore
+├── afterHours.go
+└── README.md
+```
+
+Be sure to look up what the language's file extension is before you use `go_pyproj`.
