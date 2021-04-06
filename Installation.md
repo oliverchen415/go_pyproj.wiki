@@ -24,4 +24,4 @@ This will download the files to your $GOPATH. On my system, I can find the files
 ```
 $GOPATH\pkg\mod\github.com\oliverchen415\...
 ```
-Then you can run `go build` or `go install`.
+Then you can run `go build`.
