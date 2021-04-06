@@ -6,7 +6,9 @@ go_pyproj -name=<project_name> -type=<file_type>
 
 **Do not add an extra period before the file type.** (For example, type `-type=py` and not `-type=.py`)
 
-This will create a folder with the project name, a file of the appropriate type with the same project name, a README.md file, and a .gitignore. The tool will not create a folder if you already have a folder of the same name; it will exit out immediately.
+This will create a folder with the project name, a file of the appropriate type with the same project name, a README.md file, and a .gitignore. The tool will not create a folder if you already have a folder of the same name; it will exit out immediately. This will prevent you from affecting existing folders. 
+
+**Use this tool at your own risk. I am not responsible for any issues.**
 
 You can leave either one flag blank or both flags blank. Help information can be seen if you enter
 ```
@@ -32,7 +34,7 @@ The resulting file structure looks like this:
 ```
 
 ## Examples
-Using `go_pyproj` will result in a project `dummyProj` with this structure:
+Using `go_pyproj` will result in a Python project `dummyProj` with this structure:
 ```
 dummyProj
 ├── .gitignore
@@ -40,7 +42,7 @@ dummyProj
 └── README.md
 ```
 
-Using `go_pyproj -name=afterHours -type=go` will result in a project `afterHours` with this structure:
+Using `go_pyproj -name=afterHours -type=go` will result in a Go project `afterHours` with this structure:
 ```
 afterHours
 ├── .gitignore
@@ -52,5 +54,6 @@ Using `go_pyproj -name=afterHours **AFTER** the first time will result in this e
 ```
 <date time here> Directory with the same name exists
 ```
+Differently capitalization will also trigger the error, e.g. "AFTERHOURS" and "AFTERhours" are invalid names if a folder named 'afterHours" exists at that location.
 
 Be sure to look up what the language's file extension is before you use `go_pyproj`.
